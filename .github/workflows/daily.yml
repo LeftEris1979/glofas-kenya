@@ -1,0 +1,35 @@
+name: GloFAS Kenya daily forecast
+
+on:
+  schedule:
+    - cron: "30 13 * * *"   # 13:30 UTC = 16:30 Nairobi time
+  workflow_dispatch:         # lets you start it by hand from the Actions tab
+
+concurrency:
+  group: glofas-kenya
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run forecast and publish to IHP-WINS
+        env:
+          CKAN_URL: ${{ secrets.CKAN_URL }}
+          CKAN_API_TOKEN: ${{ secrets.CKAN_API_TOKEN }}
+          EWDS_KEY: ${{ secrets.EWDS_KEY }}
+        run: python run_daily.py --publish
+      - name: Keep the run outputs for a week
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: glofas-kenya-out
+          path: out/
+          retention-days: 7

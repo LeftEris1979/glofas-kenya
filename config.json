@@ -1,0 +1,235 @@
+{
+  "ewds_url": "https://ewds.climate.copernicus.eu/api",
+  "bbox_nwse": [
+    5.5,
+    33.8,
+    -4.8,
+    42.0
+  ],
+  "data_dir": "data",
+  "out_dir": "out",
+  "hist": {
+    "system_version": "version_4_0",
+    "product_type": "consolidated",
+    "years": [
+      1979,
+      2022
+    ],
+    "variable": "average_river_discharge_in_the_last_24_hours",
+    "timespan": "time_mean"
+  },
+  "forecast": {
+    "system_version": "operational",
+    "lead_hours": [
+      24,
+      48,
+      72,
+      96,
+      120,
+      144,
+      168,
+      192,
+      216,
+      240,
+      264,
+      288,
+      312,
+      336,
+      360
+    ]
+  },
+  "return_periods": [
+    2,
+    5,
+    20
+  ],
+  "snap_radius_deg": 0.1,
+  "points": [
+    {
+      "id": "4G01",
+      "basin": "Tana",
+      "name": "Tana at Garissa",
+      "lat": -0.46,
+      "lon": 39.64,
+      "verify": false
+    },
+    {
+      "id": "tana_masinga",
+      "basin": "Tana",
+      "name": "Tana at Masinga",
+      "lat": -0.9,
+      "lon": 37.6,
+      "verify": true
+    },
+    {
+      "id": "tana_hola",
+      "basin": "Tana",
+      "name": "Tana at Hola",
+      "lat": -1.5,
+      "lon": 40.03,
+      "verify": true
+    },
+    {
+      "id": "tana_garsen",
+      "basin": "Tana",
+      "name": "Tana at Garsen",
+      "lat": -2.27,
+      "lon": 40.11,
+      "verify": true
+    },
+    {
+      "id": "athi_yatta",
+      "basin": "Athi-Galana-Sabaki",
+      "name": "Athi near Yatta",
+      "lat": -1.9,
+      "lon": 37.45,
+      "verify": true
+    },
+    {
+      "id": "galana_baricho",
+      "basin": "Athi-Galana-Sabaki",
+      "name": "Galana at Baricho",
+      "lat": -3.1,
+      "lon": 39.9,
+      "verify": true
+    },
+    {
+      "id": "sabaki_malindi",
+      "basin": "Athi-Galana-Sabaki",
+      "name": "Sabaki near Malindi",
+      "lat": -3.17,
+      "lon": 40.12,
+      "verify": true
+    },
+    {
+      "id": "nzoia_webuye",
+      "basin": "Lake Victoria North",
+      "name": "Nzoia at Webuye",
+      "lat": 0.6,
+      "lon": 34.77,
+      "verify": true
+    },
+    {
+      "id": "nzoia_ruambwa",
+      "basin": "Lake Victoria North",
+      "name": "Nzoia near Ruambwa",
+      "lat": 0.15,
+      "lon": 34.05,
+      "verify": true
+    },
+    {
+      "id": "yala",
+      "basin": "Lake Victoria North",
+      "name": "Yala near Yala town",
+      "lat": 0.1,
+      "lon": 34.53,
+      "verify": true
+    },
+    {
+      "id": "sondu",
+      "basin": "Lake Victoria South",
+      "name": "Sondu near Sondu",
+      "lat": -0.37,
+      "lon": 34.8,
+      "verify": true
+    },
+    {
+      "id": "mara",
+      "basin": "Lake Victoria South",
+      "name": "Mara near Mara Bridge",
+      "lat": -1.525,
+      "lon": 35.025,
+      "verify": true
+    },
+    {
+      "id": "ewaso_archers",
+      "basin": "Ewaso Ng'iro North",
+      "name": "Ewaso Ng'iro at Archer's Post",
+      "lat": 0.64,
+      "lon": 37.67,
+      "verify": true
+    },
+    {
+      "id": "turkwel",
+      "basin": "Rift Valley",
+      "name": "Turkwel near Turkwel Gorge",
+      "lat": 1.95,
+      "lon": 35.35,
+      "verify": true
+    },
+    {
+      "id": "daua_mandera",
+      "basin": "Daua",
+      "name": "Daua at Mandera",
+      "lat": 3.93,
+      "lon": 41.85,
+      "verify": true
+    }
+  ],
+  "alert_rules_comment": "Placeholder rules. Ordered highest first. Calibrate hit rate and false alarm ratio with the reforecast before operational use.",
+  "alert_rules": [
+    {
+      "level": 3,
+      "name": "Severe",
+      "any": [
+        {
+          "rp": 20,
+          "p": 0.3
+        },
+        {
+          "rp": 5,
+          "p": 0.6
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "name": "Warning",
+      "any": [
+        {
+          "rp": 5,
+          "p": 0.3
+        },
+        {
+          "rp": 2,
+          "p": 0.6
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "name": "Watch",
+      "any": [
+        {
+          "rp": 2,
+          "p": 0.3
+        }
+      ]
+    }
+  ],
+  "ckan": {
+    "dataset_name": "glofas-flood-forecast-kenya",
+    "title": "GloFAS flood forecast summary - Kenya",
+    "notes": "Daily summary of Copernicus GloFAS ensemble river discharge forecasts (up to 15 days) for Kenya: selected river points by basin and a river-network scan, with exceedance probabilities for locally derived 2, 5 and 20 year return period thresholds. Source: Copernicus Emergency Management Service, GloFAS, via the Early Warning Data Store. Processed by UNESCO Regional Office for Eastern Africa. Model-based information, not an official flood warning.",
+    "private": true,
+    "license_id": "cc-by",
+    "extras": {}
+  },
+  "grid": {
+    "enabled": true,
+    "min_mean_q": 20.0,
+    "min_level_to_export": 0,
+    "comment": "River-network scan. Pixels with mean discharge >= min_mean_q (m3/s) get their own thresholds and alert level. Covers the bounding box, so border pixels in neighbouring countries are included unless you filter them with a boundary.",
+    "min_rl2": 50.0
+  },
+  "boundary": {
+    "path": "boundary/kenya_adm0.geojson",
+    "buffer_deg": 0.05,
+    "outside": "drop",
+    "comment": "geoBoundaries KEN ADM0 (simplified). buffer_deg keeps river pixels that straddle the border. outside: 'drop' removes pixels outside Kenya from the river scan; 'flag' keeps them with inside_kenya=0 (use for transboundary rivers). The bounding box is still used for the EWDS download."
+  },
+  "official_thresholds": {
+    "dir": "data/official",
+    "pattern": "flood_threshold_glofas_v4_rl_{rp:.1f}.nc"
+  }
+}
