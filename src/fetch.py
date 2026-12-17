@@ -14,6 +14,7 @@ import cdsapi
 
 log = logging.getLogger("glofas.fetch")
 VAR = "river_discharge_in_the_last_24_hours"
+FC_VAR = "average_river_discharge_in_the_last_24_hours"  # forecast form since the v5 change
 
 
 def client(cfg):
@@ -65,9 +66,10 @@ def fetch_forecast(c, cfg, date, out_dir):
     """Returns (control_path, perturbed_path) for the forecast initialised on `date`."""
     f = cfg["forecast"]
     base = {
-        "system_version": [f["system_version"]],
-        "hydrological_model": ["lisflood"],
-        "variable": [VAR],
+        "system_version": f["system_version"],
+        "forcing": f.get("forcing", "ecmwf_ifs"),
+        "timespan": [f.get("timespan", "time_mean")],
+        "variable": [FC_VAR],
         "year": [f"{date.year}"],
         "month": [f"{date.month:02d}"],
         "day": [f"{date.day:02d}"],
@@ -83,7 +85,7 @@ def fetch_forecast(c, cfg, date, out_dir):
     return ctrl, pert
 
 
-def fetch_latest_forecast(c, cfg, out_dir, today=None, max_back=6):
+def fetch_latest_forecast(c, cfg, out_dir, today=None, max_back=2):
     """Try today, then fall back day by day if the run is not yet published."""
     today = today or dt.datetime.now(dt.timezone.utc).date()
     last = None
