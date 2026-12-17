@@ -1,4 +1,4 @@
-﻿"""Publish outputs to IHP-WINS (CKAN). Uses the Authorization header, the only form the platform accepts for writes."""
+"""Publish outputs to IHP-WINS (CKAN). Uses the Authorization header, the only form the platform accepts for writes."""
 import datetime as dt
 import logging
 import mimetypes
@@ -76,10 +76,27 @@ def upload_files(ck, pkg, files, init_date):
                 res = ck.call("resource_create", data={**form, "package_id": pkg["id"]}, files=up)
                 log.info("created %s", title)
         ids[fname] = (res or {}).get("id") or rid
-    order = [ids[f] for f in R.ORDER if ids.get(f)]
-    if len(order) >= 2 and len(order) == len(ids):
+    reorder(ck, pkg["id"])
+
+
+def reorder(ck, package_id):
+    """Put the resources in the order of resources.ORDER. CKAN needs the complete list of the package's resources,
+    so the order is built from what is on the dataset now, not only from the files uploaded in this run."""
+    import resources as R
+    cur = ck.show(package_id) or {}
+    res = cur.get("resources", [])
+    by_name = {r["name"]: r["id"] for r in res}
+    wanted = []
+    for f in R.ORDER:
+        title = (R.RESOURCES.get(f) or R.DOCS.get(f) or (f,))[0]
+        rid = by_name.get(title) or by_name.get(f)
+        if rid and rid not in wanted:
+            wanted.append(rid)
+    order = wanted + [r["id"] for r in res if r["id"] not in wanted]  # anything unknown goes last
+    if len(order) >= 2:
         try:
-            ck.call("package_resource_reorder", json={"id": pkg["id"], "order": order})
+            ck.call("package_resource_reorder", json={"id": package_id, "order": order})
+            log.info("reordered %d resources", len(order))
         except Exception as e:  # noqa: BLE001  # ordering is cosmetic
             log.warning("could not reorder resources: %s", e)
 
@@ -117,4 +134,3 @@ def publish(cfg, files, init_date, prune=False):
         f = Path(cfg.get("out_dir", "out")) / "glofas_kenya_terria_layers.json"
         f.write_text(json.dumps(doc, indent=1))
         upload_files(ck, ck.show(cfg["ckan"]["dataset_name"]), {f.name: f}, init_date)
-
