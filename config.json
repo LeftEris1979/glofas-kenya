@@ -1,4 +1,4 @@
-{
+﻿{
   "ewds_url": "https://ewds.climate.copernicus.eu/api",
   "bbox_nwse": [
     5.5,
@@ -19,7 +19,7 @@
     "timespan": "time_mean"
   },
   "forecast": {
-    "system_version": "operational",
+    "system_version": "version_4_0_legacy",
     "lead_hours": [
       24,
       48,
