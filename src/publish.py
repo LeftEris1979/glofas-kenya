@@ -62,9 +62,9 @@ def upload_files(ck, pkg, files, init_date):
         title, fmt, desc = R.RESOURCES.get(fname) or R.DOCS.get(fname) or (fname, None, "")
         fmt = fmt or Path(fname).suffix.lstrip(".").upper()
         if fname in R.RESOURCES or fname not in R.DOCS:
-            desc = f"{desc} Forecast initialised {init_date}; it covers the 15 days that follow. Updated {now}.".strip()
+            desc = f"{desc}\n\n*Forecast initialised {init_date}; it covers the 15 days that follow. Updated {now}.*".strip()
         else:
-            desc = f"{desc} Updated {now}.".strip()
+            desc = f"{desc}\n\n*Updated {now}.*".strip()
         form = {"name": title, "format": fmt, "description": desc}
         rid = existing.get(title) or existing.get(fname)
         with open(path, "rb") as fh:
